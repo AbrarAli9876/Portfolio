@@ -150,37 +150,58 @@ function App() {
   const [active, setActive] = useState('home')
 
   useEffect(() => {
-    const onScroll = () => {
-      const sections = [
-        'home',
-        'about',
-        'skills',
-        'projects',
-        'certifications',
-        'education',
-        'contact',
-      ]
+  const handleScroll = () => {
+    const sections = [
+      'home',
+      'about',
+      'skills',
+      'projects',
+      'certifications',
+      'education',
+      'contact',
+    ]
 
-      const current = sections.findLast((id) => {
-        const element = document.getElementById(id)
+    const scrollPosition =
+      window.scrollY + 76 + 120
 
-        return (
-          element &&
-          window.scrollY >= element.offsetTop - 180
-        )
-      })
+    let currentSection = 'home'
 
-      if (current) {
-        setActive(current)
+    for (const sectionId of sections) {
+      const section =
+        document.getElementById(sectionId)
+
+      if (!section) continue
+
+      const sectionTop = section.offsetTop
+      const sectionBottom =
+        sectionTop + section.offsetHeight
+
+      if (
+        scrollPosition >= sectionTop &&
+        scrollPosition < sectionBottom
+      ) {
+        currentSection = sectionId
       }
     }
 
-    window.addEventListener('scroll', onScroll)
+    setActive(currentSection)
+  }
 
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
+  handleScroll()
+
+  window.addEventListener(
+    'scroll',
+    handleScroll,
+    { passive: true }
+  )
+
+  return () => {
+    window.removeEventListener(
+      'scroll',
+      handleScroll
+    )
+  }
+}, [])
 
   const go = (id) => {
     document
