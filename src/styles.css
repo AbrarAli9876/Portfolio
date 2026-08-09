@@ -38,8 +38,9 @@ a { color: inherit; text-decoration: none; }
 .ambient-two { background: #2563eb; bottom: -15rem; left: -10rem; }
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 1000;
 
   width: 100%;
@@ -120,10 +121,10 @@ a { color: inherit; text-decoration: none; }
 .hero {
   min-height: calc(100vh - 76px);
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: 50px;
-  padding-top: 70px;
+  padding-top: 160px;
 }
 
 .eyebrow {
@@ -464,8 +465,8 @@ footer {
   }
 
   .nav-links {
-    display: flex;
-    position: absolute;
+    display: none;
+    position: fixed;
     top: 76px;
     left: 0;
     right: 0;
