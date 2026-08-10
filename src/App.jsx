@@ -86,6 +86,8 @@ const projects = [
     icon: '01',
     description:
       'A personalized career guidance platform designed around AI-powered recommendations and practical learning paths.',
+    github:
+      'https://github.com/AbrarAli9876/AI-Powered-Career-Path-Recommendation',
     points: [
       'Personalized career guidance using AI',
       'Job-based and skill-based learning roadmaps',
@@ -99,6 +101,8 @@ const projects = [
     icon: '02',
     description:
       'An AI-powered legal assistance and document generation platform with tools for legal queries, analysis, and student support.',
+    github:
+      'https://github.com/AbrarAli9876/ai-legal-assistant',
     points: [
       'Automated legal document generation',
       'Legal query chatbot and case law summarization',
@@ -112,6 +116,8 @@ const projects = [
     icon: '03',
     description:
       'A personal finance platform focused on expense tracking, budgeting, savings, analytics, and financial planning.',
+    github:
+      'https://github.com/AbrarAli9876/Finance-Tracker',
     points: [
       'Expense tracking and monthly budget planning',
       'Savings goals and category-wise budgets',
@@ -123,26 +129,36 @@ const projects = [
 ]
 
 const certifications = [
-  [
-    'AWS Certified Solutions Architect – Associate',
-    'AWS architecture, networking, storage, security, and high availability.',
-  ],
-  [
-    'AWS Certified Cloud Practitioner',
-    'Cloud fundamentals, AWS services, security, storage, and architecture basics.',
-  ],
-  [
-    'Python Course using AI',
-    'Python fundamentals, programming concepts, and AI-assisted coding techniques.',
-  ],
-  [
-    'Docker for the Absolute Beginner',
-    'Containers, Docker images, Docker Compose, storage, network, and Docker Swarm basics.',
-  ],
-  [
-    'Cloud Computing Workshop (7 Days)',
-    'Cloud fundamentals and deployment models.',
-  ],
+  {
+    title: 'AWS Certified Solutions Architect – Associate',
+    description:
+      'AWS architecture, networking, storage, security, and high availability.',
+    certificate: '/certificates/aws-solutions-architect.pdf',
+  },
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    description:
+      'Cloud fundamentals, AWS services, security, storage, and architecture basics.',
+    certificate: '/certificates/aws-cloud-practitioner.pdf',
+  },
+  {
+    title: 'Python Course using AI',
+    description:
+      'Python fundamentals, programming concepts, and AI-assisted coding techniques.',
+    certificate: '/certificates/python-ai.pdf',
+  },
+  {
+    title: 'Docker for the Absolute Beginner',
+    description:
+      'Containers, Docker images, Docker Compose, storage, network, and Docker Swarm basics.',
+    certificate: '/certificates/docker.pdf',
+  },
+  {
+    title: 'Cloud Computing Workshop (7 Days)',
+    description:
+      'Cloud fundamentals and deployment models.',
+    certificate: '/certificates/cloud-workshop.pdf',
+  },
 ]
 
 function App() {
@@ -284,6 +300,23 @@ function App() {
               secure, and reliable cloud
               solutions.
             </p>
+              <div className="resume-actions">
+            <a
+             href="/resume.pdf"
+          target="_blank"
+            rel="noreferrer"
+            className="resume-button"
+            >
+            View Resume
+            </a>
+            </div>
+
+
+
+
+
+
+
           </div>
 
           {/* Profile picture area */}
@@ -415,75 +448,76 @@ function App() {
 
           <div className="projects-grid">
             {projects.map((project) => (
-              <article
-                className="project-card"
-                key={project.title}
-              >
-                <div className="project-top">
-                  <span className="project-number">
-                    {project.icon}
-                  </span>
-                </div>
+  <article
+    className="project-card"
+    key={project.title}
+  >
+    <div className="project-top">
+      <span className="project-number">
+        {project.icon}
+      </span>
+    </div>
 
-                <h3>
-                  {project.title}
-                </h3>
+    <h3>{project.title}</h3>
 
-                <p>
-                  {project.description}
-                </p>
+    <p>{project.description}</p>
 
-                <ul>
-                  {project.points.map(
-                    (point) => (
-                      <li key={point}>
-                        {point}
-                      </li>
-                    )
-                  )}
-                </ul>
-              </article>
-            ))}
+    <ul>
+      {project.points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noreferrer"
+      className="project-github-button"
+    >
+      <Github size={18} />
+      View on GitHub
+    </a>
+  </article>
+))}
           </div>
         </section>
 
         {/* Certifications */}
-        <section
-          id="certifications"
-          className="section"
-        >
-          <div className="section-heading">
-            <span>Certifications</span>
+        <section id="certifications" className="section">
+  <div className="section-label">Certifications</div>
 
-            <h2>
-              Learning &{' '}
-              <em>training.</em>
-            </h2>
-          </div>
+  <h2>
+    Learning & <span>training.</span>
+  </h2>
 
-          <div className="cert-grid">
-            {certifications.map(
-              ([title, description]) => (
-                <article
-                  className="cert-card"
-                  key={title}
-                >
-                  <div className="cert-icon">
-                    <Award size={22} />
-                  </div>
+  <div className="cert-grid">
+    {certifications.map((certification) => (
+      <article
+        className="cert-card"
+        key={certification.title}
+      >
+        <div className="cert-icon">
+          <Award size={22} />
+        </div>
 
-                  <div>
-                    <h3>{title}</h3>
+        <div className="cert-content">
+          <h3>{certification.title}</h3>
 
-                    <p>
-                      {description}
-                    </p>
-                  </div>
-                </article>
-              )
-            )}
-          </div>
-        </section>
+          <p>{certification.description}</p>
+
+          <a
+            href={certification.certificate}
+            target="_blank"
+            rel="noreferrer"
+            className="certificate-button"
+          >
+            View Certificate
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
 
         {/* Education */}
         <section
