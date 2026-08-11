@@ -66,7 +66,7 @@ const skills = [
   {
     title: 'AI-Assisted Development',
     icon: Code2,
-    items: ['GitHub Copilot', 'Claude Code', 'Codex'],
+    items: ['GitHub Copilot', 'Gemini', 'Codex'],
   },
   {
     title: 'Concepts',
