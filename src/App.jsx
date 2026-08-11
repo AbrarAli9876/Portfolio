@@ -33,7 +33,7 @@ const skills = [
   {
     title: 'Databases',
     icon: Database,
-    items: ['MySQL', 'MongoDB'],
+    items: ['MySQL'],
   },
   {
     title: 'Systems',
@@ -56,7 +56,7 @@ const skills = [
     items: [
       'Spanning Tree Protocol',
       'VLANs',
-      'IP',
+      'IP Address',
       'RIP',
       'DHCP',
       'ARP',
